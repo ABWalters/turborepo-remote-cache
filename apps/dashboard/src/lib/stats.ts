@@ -3,6 +3,7 @@ import * as v from 'valibot';
 
 import type { Activity, StatsRange, StatsResponse } from '../../contract';
 
+import { STATS_RANGES } from '../../contract';
 import { StatsResponseSchema } from './stats-schema';
 
 export const RANGE_LABELS = {
@@ -11,6 +12,24 @@ export const RANGE_LABELS = {
   '30d': 'Last 30 days',
   '90d': 'Last 90 days',
 } as const satisfies Record<StatsRange, string>;
+
+/** The keys that pick each range in the standalone dashboard. */
+export const RANGE_SHORTCUTS = {
+  '24h': '1',
+  '7d': '2',
+  '30d': '3',
+  '90d': '4',
+} as const satisfies Record<StatsRange, string>;
+
+/** The dashboard's search parameters: the range it shows, and the team whose details are open. */
+export const DashboardSearch = v.object({
+  range: v.optional(v.fallback(v.picklist(STATS_RANGES), '30d'), '30d'),
+  // The router parses `?team=123` as a number, and team names can be numeric.
+  team: v.fallback(
+    v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform(String))),
+    undefined,
+  ),
+});
 
 export const statsQuery = (range: StatsRange) =>
   queryOptions({
