@@ -3,11 +3,6 @@
   "agentGuidance": false,
   "cacheMaxAge": "7d",
   "globalDependencies": [".nvmrc", "tsconfig.base.json"],
-  "remoteCache": {
-    "apiUrl": "https://turbo-cache.adishwar-rishi.com",
-    "teamId": "team_turborepo-remote-cache-cloudflare",
-    "signature": true
-  },
   "tasks": {
     "transit": {
       "description": "Has no script. Hashes each workspace dependency's files into the tasks that depend on ^transit.",
